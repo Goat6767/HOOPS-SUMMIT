@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOOPS SUMMIT — Basketball Knowledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E85D04;
+    --orange-dark: #C04A00;
+    --orange-light: #FF8534;
+    --cream: #F5F0E8;
+    --dark: #0D0D0D;
+    --dark2: #1A1A1A;
+    --dark3: #242424;
+    --mid: #3A3A3A;
+    --text-muted: #8A8A8A;
+    --text-light: #C8C8C8;
+    --accent-blue: #1A6EBF;
+    --accent-green: #2D9144;
+    --accent-purple: #6B3FA0;
+    --accent-gold: #D4A017;
+    --accent-red: #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,93,4,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--orange);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(232,93,4,0.12) 0%, transparent 70%),
+                repeating-linear-gradient(
+                  0deg,
+                  transparent,
+                  transparent 59px,
+                  rgba(255,255,255,0.03) 59px,
+                  rgba(255,255,255,0.03) 60px
+                ),
+                repeating-linear-gradient(
+                  90deg,
+                  transparent,
+                  transparent 59px,
+                  rgba(255,255,255,0.03) 59px,
+                  rgba(255,255,255,0.03) 60px
+                );
+  }
+
+  .hero-ball {
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #E85D04, #C04A00, #E85D04, #FF8534, #E85D04);
+    opacity: 0.07;
+    animation: spin 30s linear infinite;
+  }
+
+  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 4px;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title span { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 40px;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Barlow Condensed', sans-serif;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--orange), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-6px); }
+  }
+
+  /* SECTION */
+  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 68px);
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 3rem;
+    line-height: 1;
+  }
+
+  /* CATEGORIES GRID */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+  }
+
+  .category-card {
+    position: relative;
+    background: var(--dark2);
+    padding: 2.5rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+
+  .category-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent-color, var(--orange));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+  }
+
+  .category-card:hover::before { transform: scaleY(1); }
+  .category-card:hover { background: var(--dark3); }
+
+  .card-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: rgba(255,255,255,0.05);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    transition: color 0.3s;
+  }
+
+  .category-card:hover .card-number { color: rgba(255,255,255,0.08); }
+
+  .card-icon {
+    font-size: 36px;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+
+  /* DETAIL SECTIONS */
+  .detail-section {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .detail-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-ball { display: none; }
+  }
+
+  .detail-header {
+    position: relative;
+  }
+
+  .detail-bignum {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 140px;
+    line-height: 1;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: -2rem;
+    left: -1rem;
+    pointer-events: none;
+  }
+
+  .detail-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .detail-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tip-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--dark2);
+    border-radius: 2px;
+    border-left: 3px solid;
+    transition: background 0.2s;
+  }
+
+  .tip-item:hover { background: var(--dark3); }
+
+  .tip-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .tip-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .tip-text strong {
+    color: var(--cream);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+
+  /* SHOES SECTION */
+  .shoes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 2rem;
+  }
+
+  .shoe-card {
+    background: var(--dark2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .shoe-card:hover { background: var(--dark3); transform: translateY(-4px); }
+
+  .shoe-emoji { font-size: 48px; margin-bottom: 1rem; display: block; }
+
+  .shoe-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .shoe-model {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .shoe-traits {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .shoe-trait {
+    font-size: 12px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .trait-bar {
+    width: 60px;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .trait-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--bar-color, var(--orange));
+  }
+
+  /* PLAYSTYLES */
+  .playstyle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-top: 2rem;
+  }
+
+  .playstyle-card {
+    background: var(--dark2);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .playstyle-card:hover { background: var(--dark3); }
+
+  .playstyle-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 0 0 0 80px;
+    opacity: 0.15;
+  }
+
+  .playstyle-icon { font-size: 32px; margin-bottom: 1rem; display: block; }
+
+  .playstyle-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+  }
+
+  .playstyle-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .playstyle-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .playstyle-pros {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pro-item {
+    font-size: 12px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pro-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  footer span { color: var(--orange); }
+
+  /* STAT BARS */
+  .stat-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .stat-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%;
+    border-radius: 2px;
+    animation: grow 1s ease-out forwards;
+  }
+
+  @keyframes grow { from { width: 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg width="150" height="36" viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="ballclip"><circle cx="50" cy="50" r="38"/></clipPath></defs>
+      <circle cx="50" cy="50" r="38" fill="#1A1A1A" stroke="#E85D04" stroke-width="3"/>
+      <g clip-path="url(#ballclip)">
+        <polygon points="50,16 72,54 28,54" fill="#E85D04"/>
+        <polygon points="35,38 52,54 18,54" fill="#C04A00"/>
+        <rect x="12" y="54" width="76" height="32" fill="#E85D04" opacity="0.2"/>
+        <path d="M12 32 Q50 32 88 32" fill="none" stroke="#E85D04" stroke-width="1.2" opacity="0.5"/>
+        <path d="M16 42 Q50 42 84 42" fill="none" stroke="#E85D04" stroke-width="1.2" opacity="0.5"/>
+      </g>
+      <text x="100" y="43" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="#E85D04" letter-spacing="2">HOOPS</text>
+      <text x="100" y="62" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="#F5F0E8" letter-spacing="2">SUMMIT</text>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#categories">Skills</a></li>
+    <li><a href="#shooting">Shooting</a></li>
+    <li><a href="#defense">Defense</a></li>
+    <li><a href="#passing">Passing</a></li>
+    <li><a href="#shoes">Shoes</a></li>
+    <li><a href="#playstyles">Playstyles</a></li>
+    <li><a href="#accessories">Gear</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ball"></div>
+  <div class="hero-content">
+    <div style="display:flex; justify-content:center; margin-bottom:1.5rem;">
+      <svg width="110" height="110" viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="ballclip2"><circle cx="90" cy="50" r="46"/></clipPath></defs>
+        <circle cx="90" cy="50" r="46" fill="#1A1A1A" stroke="#E85D04" stroke-width="3.5"/>
+        <g clip-path="url(#ballclip2)">
+          <polygon points="90,10 118,60 62,60" fill="#E85D04"/>
+          <polygon points="68,42 90,60 44,60" fill="#C04A00"/>
+          <rect x="44" y="60" width="92" height="40" fill="#E85D04" opacity="0.18"/>
+          <path d="M44 36 Q90 36 136 36" fill="none" stroke="#E85D04" stroke-width="1.4" opacity="0.55"/>
+          <path d="M46 48 Q90 48 134 48" fill="none" stroke="#E85D04" stroke-width="1.4" opacity="0.55"/>
+        </g>
+      </svg>
+    </div>
+    <p class="hero-eyebrow">The complete guide</p>
+    <h1 class="hero-title">MASTER<br><span>THE</span><br>GAME</h1>
+    <p class="hero-sub">Everything you need to know about basketball — skills, shoes, and the art of different playstyles.</p>
+    <a href="#categories" class="hero-cta">Explore the Hub</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</div>
+
+<!-- CATEGORIES OVERVIEW -->
+<section id="categories">
+  <p class="section-label">What we cover</p>
+  <h2 class="section-title">Six Pillars<br>of Bball</h2>
+  <div class="categories-grid">
+
+    <div class="category-card" style="--accent-color: #E85D04;">
+      <span class="card-number">01</span>
+      <span class="card-icon">🏀</span>
+      <h3 class="card-title">Shooting</h3>
+      <p class="card-desc">From catch-and-shoot jumpers to stepback threes — the art of putting the ball in the hoop.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #E85D04; border-color: rgba(232,93,4,0.4);">Form</span>
+        <span class="tag" style="color: #E85D04; border-color: rgba(232,93,4,0.4);">Footwork</span>
+        <span class="tag" style="color: #E85D04; border-color: rgba(232,93,4,0.4);">Mid-range</span>
+        <span class="tag" style="color: #E85D04; border-color: rgba(232,93,4,0.4);">3PT</span>
+      </div>
+    </div>
+
+    <div class="category-card" style="--accent-color: #1A6EBF;">
+      <span class="card-number">02</span>
+      <span class="card-icon">🛡️</span>
+      <h3 class="card-title">Defending</h3>
+      <p class="card-desc">Lock down your man, read the floor, and disrupt plays before they develop.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #1A6EBF; border-color: rgba(26,110,191,0.4);">On-Ball</span>
+        <span class="tag" style="color: #1A6EBF; border-color: rgba(26,110,191,0.4);">Help-D</span>
+        <span class="tag" style="color: #1A6EBF; border-color: rgba(26,110,191,0.4);">Rotations</span>
+        <span class="tag" style="color: #1A6EBF; border-color: rgba(26,110,191,0.4);">Steals</span>
+      </div>
+    </div>
+
+    <div class="category-card" style="--accent-color: #2D9144;">
+      <span class="card-number">03</span>
+      <span class="card-icon">🎯</span>
+      <h3 class="card-title">Passing</h3>
+      <p class="card-desc">Elite vision, timing, and delivery — making teammates better one dime at a time.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #2D9144; border-color: rgba(45,145,68,0.4);">Court Vision</span>
+        <span class="tag" style="color: #2D9144; border-color: rgba(45,145,68,0.4);">Assists</span>
+        <span class="tag" style="color: #2D9144; border-color: rgba(45,145,68,0.4);">Pick & Roll</span>
+      </div>
+    </div>
+
+    <div class="category-card" style="--accent-color: #D4A017;">
+      <span class="card-number">04</span>
+      <span class="card-icon">👟</span>
+      <h3 class="card-title">BBall Shoes</h3>
+      <p class="card-desc">The right pair for your game. Cushion, traction, support — breaking down the best kicks on the court.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #D4A017; border-color: rgba(212,160,23,0.4);">Traction</span>
+        <span class="tag" style="color: #D4A017; border-color: rgba(212,160,23,0.4);">Cushion</span>
+        <span class="tag" style="color: #D4A017; border-color: rgba(212,160,23,0.4);">Ankle Support</span>
+      </div>
+    </div>
+
+    <div class="category-card" style="--accent-color: #6B3FA0;">
+      <span class="card-number">05</span>
+      <span class="card-icon">⚡</span>
+      <h3 class="card-title">Playstyles</h3>
+      <p class="card-desc">Slasher, shooter, playmaker, post player — find the role that fits your strengths and dominate it.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #6B3FA0; border-color: rgba(107,63,160,0.4);">Slasher</span>
+        <span class="tag" style="color: #6B3FA0; border-color: rgba(107,63,160,0.4);">Floor General</span>
+        <span class="tag" style="color: #6B3FA0; border-color: rgba(107,63,160,0.4);">Lockdown</span>
+        <span class="tag" style="color: #6B3FA0; border-color: rgba(107,63,160,0.4);">Post</span>
+      </div>
+    </div>
+
+    <div class="category-card" style="--accent-color: #C0392B;">
+      <span class="card-number">06</span>
+      <span class="card-icon">⚙️</span>
+      <h3 class="card-title">Performance Gear</h3>
+      <p class="card-desc">Sleeves, grips, braces, compression, and tech that keeps your body ready and your game sharp.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #C0392B; border-color: rgba(192,57,43,0.4);">Braces</span>
+        <span class="tag" style="color: #C0392B; border-color: rgba(192,57,43,0.4);">Compression</span>
+        <span class="tag" style="color: #C0392B; border-color: rgba(192,57,43,0.4);">Grip</span>
+        <span class="tag" style="color: #C0392B; border-color: rgba(192,57,43,0.4);">Tech</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHOOTING -->
+<div id="shooting" class="detail-section">
+  <div class="detail-grid">
+    <div class="detail-header">
+      <div class="detail-bignum" style="color: rgba(232,93,4,0.06);">01</div>
+      <span class="detail-tag" style="background: rgba(232,93,4,0.15); color: var(--orange);">Skill Category</span>
+      <h2 class="detail-title" style="color: var(--cream);">Shooting</h2>
+      <p class="detail-body">Shooting is the most valued skill in modern basketball. Whether you're a sharp-shooter from three or a deadly mid-range artist, your shot can change the entire dynamic of the game. Great shooters don't just have good mechanics — they have consistent rhythm, relentless repetition, and ice in their veins.</p>
+      <div>
+        <div class="stat-row"><span class="stat-label">Consistency</span><div class="stat-bar"><div class="stat-fill" style="width: 90%; background: var(--orange);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Footwork</span><div class="stat-bar"><div class="stat-fill" style="width: 75%; background: var(--orange);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Release</span><div class="stat-bar"><div class="stat-fill" style="width: 85%; background: var(--orange);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Mental</span><div class="stat-bar"><div class="stat-fill" style="width: 95%; background: var(--orange);"></div></div></div>
+      </div>
+    </div>
+    <div class="tips-list">
+      <div class="tip-item" style="border-color: var(--orange);">
+        <span class="tip-num" style="color: var(--orange);">01</span>
+        <div class="tip-text"><strong>Perfect Your Shooting Form</strong>Keep feet shoulder-width apart, knees bent, ball on fingertips. BEEF: Balance, Eyes, Elbow, Follow-through. Repeat thousands of times until it's automatic.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--orange);">
+        <span class="tip-num" style="color: var(--orange);">02</span>
+        <div class="tip-text"><strong>Catch-and-Shoot Technique</strong>Get your feet set before catching the ball. Square up to the basket immediately. Don't wait to catch before you move your feet — pre-load your stance.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--orange);">
+        <span class="tip-num" style="color: var(--orange);">03</span>
+        <div class="tip-text"><strong>Mid-Range Game</strong>Pull-up jumpers, floaters, and elbow jumpers are elite weapons. Work the 15-17 foot area. Stepback creates space from tighter defenders.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--orange);">
+        <span class="tip-num" style="color: var(--orange);">04</span>
+        <div class="tip-text"><strong>3-Point Shooting</strong>Proper arc (45-55°) over the rim. The corner three is the shortest 3-point attempt — start there. Off-the-dribble threes require extra lower-body strength.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--orange);">
+        <span class="tip-num" style="color: var(--orange);">05</span>
+        <div class="tip-text"><strong>Free Throw Routine</strong>Build a pre-shot ritual and never break it. Slow your breathing. FTs are 100% mental — practice under simulated pressure daily.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEFENDING -->
+<div id="defense" class="detail-section">
+  <div class="detail-grid">
+    <div class="detail-header">
+      <div class="detail-bignum" style="color: rgba(26,110,191,0.06);">02</div>
+      <span class="detail-tag" style="background: rgba(26,110,191,0.15); color: #4A9EE8;">Skill Category</span>
+      <h2 class="detail-title" style="color: var(--cream);">Defending</h2>
+      <p class="detail-body">Defense wins championships — it's a cliché because it's true. Elite defenders impact every possession without needing the ball. Footwork, anticipation, communication, and relentless energy separate good defenders from lockdowns.</p>
+      <div>
+        <div class="stat-row"><span class="stat-label">Footwork</span><div class="stat-bar"><div class="stat-fill" style="width: 92%; background: var(--accent-blue);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Awareness</span><div class="stat-bar"><div class="stat-fill" style="width: 88%; background: var(--accent-blue);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Communication</span><div class="stat-bar"><div class="stat-fill" style="width: 80%; background: var(--accent-blue);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Hustle</span><div class="stat-bar"><div class="stat-fill" style="width: 98%; background: var(--accent-blue);"></div></div></div>
+      </div>
+    </div>
+    <div class="tips-list">
+      <div class="tip-item" style="border-color: var(--accent-blue);">
+        <span class="tip-num" style="color: #4A9EE8;">01</span>
+        <div class="tip-text"><strong>On-Ball Defense Stance</strong>Low stance, wide base, weight on balls of feet. Stay between your man and the basket. Mirror their hips, not the ball — ball fakes won't fool you.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-blue);">
+        <span class="tip-num" style="color: #4A9EE8;">02</span>
+        <div class="tip-text"><strong>Defensive Slides</strong>Never cross your feet when sliding. Push off the lead foot, keep hips square. Practice the defensive shuffle daily — leg conditioning is essential.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-blue);">
+        <span class="tip-num" style="color: #4A9EE8;">03</span>
+        <div class="tip-text"><strong>Help Defense & Rotations</strong>Always see both your man and the ball. When a teammate gets beat, step up and rotate. Communication ("I got ball!" "Weak!") keeps the whole system working.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-blue);">
+        <span class="tip-num" style="color: #4A9EE8;">04</span>
+        <div class="tip-text"><strong>Contesting Without Fouling</strong>Hand up, not in. Straight-line contest — don't leave your feet on pump fakes. Crowd the shooter's vision without making contact through the shot.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-blue);">
+        <span class="tip-num" style="color: #4A9EE8;">05</span>
+        <div class="tip-text"><strong>Defensive Rebounding</strong>Box out every shot — find your man and make contact first. Pin them behind you. Securing the rebound ends the possession for good.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PASSING -->
+<div id="passing" class="detail-section">
+  <div class="detail-grid">
+    <div class="detail-header">
+      <div class="detail-bignum" style="color: rgba(45,145,68,0.06);">03</div>
+      <span class="detail-tag" style="background: rgba(45,145,68,0.15); color: #4DC46A;">Skill Category</span>
+      <h2 class="detail-title" style="color: var(--cream);">Passing</h2>
+      <p class="detail-body">Great passers make everyone on the team better. Court vision, timing, and the courage to make the difficult pass separates good players from elite playmakers. The best pass is always on time and on target.</p>
+      <div>
+        <div class="stat-row"><span class="stat-label">Court Vision</span><div class="stat-bar"><div class="stat-fill" style="width: 95%; background: var(--accent-green);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Timing</span><div class="stat-bar"><div class="stat-fill" style="width: 88%; background: var(--accent-green);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Accuracy</span><div class="stat-bar"><div class="stat-fill" style="width: 85%; background: var(--accent-green);"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Decision</span><div class="stat-bar"><div class="stat-fill" style="width: 90%; background: var(--accent-green);"></div></div></div>
+      </div>
+    </div>
+    <div class="tips-list">
+      <div class="tip-item" style="border-color: var(--accent-green);">
+        <span class="tip-num" style="color: #4DC46A;">01</span>
+        <div class="tip-text"><strong>Chest Pass</strong>Most reliable pass in basketball. Step toward your target, push both hands through the ball, thumbs down on release. Crisp, fast, and accurate every time.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-green);">
+        <span class="tip-num" style="color: #4DC46A;">02</span>
+        <div class="tip-text"><strong>Bounce Pass</strong>Hit the floor 2/3 of the way to your target. Used in traffic, on drive-and-kicks, and into the post. Lower and harder to intercept than chest passes in the paint.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-green);">
+        <span class="tip-num" style="color: #4DC46A;">03</span>
+        <div class="tip-text"><strong>Skip Pass & Kick-Out</strong>When driving and drawing help, find the open man on the weak side. The skip pass swings the defense and generates open looks — especially from corner three territory.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-green);">
+        <span class="tip-num" style="color: #4DC46A;">04</span>
+        <div class="tip-text"><strong>Pick-and-Roll Reads</strong>Recognize when your big is open rolling vs. popping. Read the hedge defender — if they drop, pull up. If they go over, throw it to the roll man. Decision speed is everything.</div>
+      </div>
+      <div class="tip-item" style="border-color: var(--accent-green);">
+        <span class="tip-num" style="color: #4DC46A;">05</span>
+        <div class="tip-text"><strong>No-Look & Wraparound</strong>Advanced passes keep defenses honest. No-looks require looking defenders off. Wraparounds get through tight windows in traffic. Only use when completely confident.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOES -->
+<div id="shoes" class="detail-section">
+  <span class="detail-tag" style="background: rgba(212,160,23,0.15); color: #D4A017;">Equipment</span>
+  <h2 class="detail-title" style="color: var(--cream); margin-top: 1rem;">BBall Shoes</h2>
+  <p class="detail-body" style="max-width: 600px; color: var(--text-light); font-size: 15px; font-weight: 300; line-height: 1.8; margin-bottom: 0;">The right shoe gives you traction, protects your ankles, and cushions every landing. Here are the top picks broken down by what they do best.</p>
+  <div class="shoes-grid">
+
+    <div class="shoe-card">
+      <span class="shoe-emoji">🐍</span>
+      <div class="shoe-brand">Nike</div>
+      <div class="shoe-model">Kobe 8 Protro</div>
+      <div class="shoe-traits">
+        <div class="shoe-trait"><span>Traction</span><div class="trait-bar"><div class="trait-fill" style="width: 95%; --bar-color: var(--orange);"></div></div></div>
+        <div class="shoe-trait"><span>Cushion</span><div class="trait-bar"><div class="trait-fill" style="width: 70%; --bar-color: var(--orange);"></div></div></div>
+        <div class="shoe-trait"><span>Support</span><div class="trait-bar"><div class="trait-fill" style="width: 75%; --bar-color: var(--orange);"></div></div></div>
+        <div class="shoe-trait"><span>Weight</span><div class="trait-bar"><div class="trait-fill" style="width: 90%; --bar-color: var(--accent-green);"></div></div></div>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; font-family: 'Barlow Condensed'; letter-spacing: 1px; text-transform: uppercase;">Best for: Guards & Wings</p>
+    </div>
+
+    <div class="shoe-card">
+      <span class="shoe-emoji">👑</span>
+      <div class="shoe-brand">Nike</div>
+      <div class="shoe-model">LeBron 21</div>
+      <div class="shoe-traits">
+        <div class="shoe-trait"><span>Traction</span><div class="trait-bar"><div class="trait-fill" style="width: 85%; --bar-color: var(--accent-blue);"></div></div></div>
+        <div class="shoe-trait"><span>Cushion</span><div class="trait-bar"><div class="trait-fill" style="width: 98%; --bar-color: var(--accent-blue);"></div></div></div>
+        <div class="shoe-trait"><span>Support</span><div class="trait-bar"><div class="trait-fill" style="width: 90%; --bar-color: var(--accent-blue);"></div></div></div>
+        <div class="shoe-trait"><span>Weight</span><div class="trait-bar"><div class="trait-fill" style="width: 55%; --bar-color: var(--accent-green);"></div></div></div>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; font-family: 'Barlow Condensed'; letter-spacing: 1px; text-transform: uppercase;">Best for: Forwards & Bigs</p>
+    </div>
+
+    <div class="shoe-card">
+      <span class="shoe-emoji">🐐</span>
+      <div class="shoe-brand">Adidas</div>
+      <div class="shoe-model">Harden Vol. 8</div>
+      <div class="shoe-traits">
+        <div class="shoe-trait"><span>Traction</span><div class="trait-bar"><div class="trait-fill" style="width: 88%; --bar-color: var(--accent-purple);"></div></div></div>
+        <div class="shoe-trait"><span>Cushion</span><div class="trait-bar"><div class="trait-fill" style="width: 85%; --bar-color: var(--accent-purple);"></div></div></div>
+        <div class="shoe-trait"><span>Support</span><div class="trait-bar"><div class="trait-fill" style="width: 80%; --bar-color: var(--accent-purple);"></div></div></div>
+        <div class="shoe-trait"><span>Weight</span><div class="trait-bar"><div class="trait-fill" style="width: 80%; --bar-color: var(--accent-green);"></div></div></div>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; font-family: 'Barlow Condensed'; letter-spacing: 1px; text-transform: uppercase;">Best for: Guards & Slashers</p>
+    </div>
+
+    <div class="shoe-card">
+      <span class="shoe-emoji">🔥</span>
+      <div class="shoe-brand">New Balance</div>
+      <div class="shoe-model">TWO WXY v4</div>
+      <div class="shoe-traits">
+        <div class="shoe-trait"><span>Traction</span><div class="trait-bar"><div class="trait-fill" style="width: 92%; --bar-color: var(--accent-green);"></div></div></div>
+        <div class="shoe-trait"><span>Cushion</span><div class="trait-bar"><div class="trait-fill" style="width: 80%; --bar-color: var(--accent-green);"></div></div></div>
+        <div class="shoe-trait"><span>Support</span><div class="trait-bar"><div class="trait-fill" style="width: 85%; --bar-color: var(--accent-green);"></div></div></div>
+        <div class="shoe-trait"><span>Weight</span><div class="trait-bar"><div class="trait-fill" style="width: 85%; --bar-color: var(--accent-green);"></div></div></div>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; font-family: 'Barlow Condensed'; letter-spacing: 1px; text-transform: uppercase;">Best for: All-Around Players</p>
+    </div>
+
+    <div class="shoe-card">
+      <span class="shoe-emoji">⚡</span>
+      <div class="shoe-brand">Jordan</div>
+      <div class="shoe-model">Tatum 3</div>
+      <div class="shoe-traits">
+        <div class="shoe-trait"><span>Traction</span><div class="trait-bar"><div class="trait-fill" style="width: 87%; --bar-color: var(--orange);"></div></div></div>
+        <div class="shoe-trait"><span>Cushion</span><div class="trait-bar"><div class="trait-fill" style="width: 88%; --bar-color: var(--orange);"></div></div></div>
+        <div class="shoe-trait"><span>Support</span><div class="trait-bar"><div class="trait-fill" style="width: 78%; --bar-color: var(--orange);"></div></div></div>
+        <div class="shoe-trait"><span>Weight</span><div class="trait-bar"><div class="trait-fill" style="width: 82%; --bar-color: var(--accent-green);"></div></div></div>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; font-family: 'Barlow Condensed'; letter-spacing: 1px; text-transform: uppercase;">Best for: Wings & Scorers</p>
+    </div>
+
+    <div class="shoe-card">
+      <span class="shoe-emoji">🏆</span>
+      <div class="shoe-brand">Puma</div>
+      <div class="shoe-model">MB.04</div>
+      <div class="shoe-traits">
+        <div class="shoe-trait"><span>Traction</span><div class="trait-bar"><div class="trait-fill" style="width: 83%; --bar-color: var(--accent-gold);"></div></div></div>
+        <div class="shoe-trait"><span>Cushion</span><div class="trait-bar"><div class="trait-fill" style="width: 75%; --bar-color: var(--accent-gold);"></div></div></div>
+        <div class="shoe-trait"><span>Support</span><div class="trait-bar"><div class="trait-fill" style="width: 70%; --bar-color: var(--accent-gold);"></div></div></div>
+        <div class="shoe-trait"><span>Weight</span><div class="trait-bar"><div class="trait-fill" style="width: 95%; --bar-color: var(--accent-green);"></div></div></div>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; font-family: 'Barlow Condensed'; letter-spacing: 1px; text-transform: uppercase;">Best for: Point Guards</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- PLAYSTYLES -->
+<div id="playstyles" class="detail-section">
+  <span class="detail-tag" style="background: rgba(107,63,160,0.15); color: #9B6DE0;">Archetypes</span>
+  <h2 class="detail-title" style="color: var(--cream); margin-top: 1rem;">Playstyles</h2>
+  <p class="detail-body" style="max-width: 600px; color: var(--text-light); font-size: 15px; font-weight: 300; line-height: 1.8; margin-bottom: 0;">Every elite player has a defined role. Find yours, own it completely, and make yourself impossible to leave off the floor.</p>
+  <div class="playstyle-grid">
+
+    <div class="playstyle-card">
+      <div class="playstyle-accent" style="background: var(--orange);"></div>
+      <span class="playstyle-icon">🔪</span>
+      <div class="playstyle-name" style="color: var(--orange);">Slasher</div>
+      <div class="playstyle-role" style="color: rgba(232,93,4,0.7);">Finisher at the Rim</div>
+      <p class="playstyle-desc">Attacks the paint relentlessly. Creates layups, and-ones, and draws fouls. Speed + explosiveness + body control at the rim make this archetype devastating.</p>
+      <div class="playstyle-pros">
+        <div class="pro-item"><div class="pro-dot" style="background: var(--orange);"></div>First step quickness</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--orange);"></div>Off-ball cutting</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--orange);"></div>Drawing fouls</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--orange);"></div>Strong hand at rim</div>
+      </div>
+    </div>
+
+    <div class="playstyle-card">
+      <div class="playstyle-accent" style="background: var(--accent-blue);"></div>
+      <span class="playstyle-icon">🧠</span>
+      <div class="playstyle-name" style="color: #4A9EE8;">Floor General</div>
+      <div class="playstyle-role" style="color: rgba(26,110,191,0.7);">Primary Playmaker</div>
+      <p class="playstyle-desc">Runs the offense, creates for others, and sees plays before they develop. The heartbeat of any great team — calm under pressure, always two steps ahead.</p>
+      <div class="playstyle-pros">
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-blue);"></div>Elite court vision</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--orange);"></div>Pace control</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-blue);"></div>Pick-and-roll mastery</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-blue);"></div>Low turnover rate</div>
+      </div>
+    </div>
+
+    <div class="playstyle-card">
+      <div class="playstyle-accent" style="background: var(--accent-green);"></div>
+      <span class="playstyle-icon">🎯</span>
+      <div class="playstyle-name" style="color: #4DC46A;">Pure Shooter</div>
+      <div class="playstyle-role" style="color: rgba(45,145,68,0.7);">Spacing Specialist</div>
+      <p class="playstyle-desc">Spaces the floor and punishes any defensive lapse. Gravity that opens driving lanes for teammates. Deadly off screens, catch-and-shoot, and in transition.</p>
+      <div class="playstyle-pros">
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-green);"></div>High 3PT percentage</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-green);"></div>Shot off screens</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-green);"></div>Fast release</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-green);"></div>Floor spacing</div>
+      </div>
+    </div>
+
+    <div class="playstyle-card">
+      <div class="playstyle-accent" style="background: var(--accent-blue);"></div>
+      <span class="playstyle-icon">🔒</span>
+      <div class="playstyle-name" style="color: #4A9EE8;">Lockdown Defender</div>
+      <div class="playstyle-role" style="color: rgba(26,110,191,0.7);">Defensive Anchor</div>
+      <p class="playstyle-desc">Shuts down the opposing team's best scorer. Every possession is a pride play. Instills fear, changes game plans, and can carry a team with pure defensive domination.</p>
+      <div class="playstyle-pros">
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-blue);"></div>Lateral quickness</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-blue);"></div>Anticipation</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-blue);"></div>Physical toughness</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-blue);"></div>Non-stop motor</div>
+      </div>
+    </div>
+
+    <div class="playstyle-card">
+      <div class="playstyle-accent" style="background: var(--accent-purple);"></div>
+      <span class="playstyle-icon">💪</span>
+      <div class="playstyle-name" style="color: #9B6DE0;">Post Player</div>
+      <div class="playstyle-role" style="color: rgba(107,63,160,0.7);">Low-Post Dominant</div>
+      <p class="playstyle-desc">Old school never dies. Backs down defenders, operates with footwork and fakes, and finishes in traffic. Draws double-teams that open shooters on the perimeter.</p>
+      <div class="playstyle-pros">
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-purple);"></div>Drop-step finish</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-purple);"></div>Post passing</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-purple);"></div>Physical presence</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-purple);"></div>Rebounding</div>
+      </div>
+    </div>
+
+    <div class="playstyle-card">
+      <div class="playstyle-accent" style="background: var(--accent-gold);"></div>
+      <span class="playstyle-icon">🌟</span>
+      <div class="playstyle-name" style="color: #D4A017;">Two-Way Star</div>
+      <div class="playstyle-role" style="color: rgba(212,160,23,0.7);">Complete Player</div>
+      <p class="playstyle-desc">Impacts the game on both ends every night. Can score, defend, pass, and rebound at a high level. The rarest and most valuable archetype in the sport.</p>
+      <div class="playstyle-pros">
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-gold);"></div>Versatile scoring</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-gold);"></div>Defensive intensity</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-gold);"></div>Basketball IQ</div>
+        <div class="pro-item"><div class="pro-dot" style="background: var(--accent-gold);"></div>Leadership</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PERFORMANCE ACCESSORIES -->
+<div id="accessories" class="detail-section">
+  <span class="detail-tag" style="background: rgba(192,57,43,0.15); color: #E05C4B;">Performance Gear</span>
+  <h2 class="detail-title" style="color: var(--cream); margin-top: 1rem;">Performance Accessories</h2>
+  <p class="detail-body" style="max-width: 640px; color: var(--text-light); font-size: 15px; font-weight: 300; line-height: 1.8; margin-bottom: 2.5rem;">The right gear keeps you healthy, protected, and performing at your peak. Every serious baller needs these in their kit.</p>
+
+  <!-- ACCESSORIES GRID -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; margin-bottom: 4rem;">
+
+    <!-- Ankle Brace -->
+    <div class="category-card" style="--accent-color: #C0392B; padding: 2rem;">
+      <span style="font-size: 40px; display: block; margin-bottom: 1rem;">🦵</span>
+      <h3 class="card-title" style="font-size: 22px;">Ankle Braces</h3>
+      <p class="card-desc">The most common injury in basketball is the ankle sprain. A quality brace adds lateral support without limiting mobility. Lace-up styles offer customizable compression; rigid hinged braces give maximum protection after prior injuries.</p>
+      <div class="card-tags">
+        <span class="tag" style="color:#C0392B; border-color:rgba(192,57,43,0.4);">McDavid 195</span>
+        <span class="tag" style="color:#C0392B; border-color:rgba(192,57,43,0.4);">Zamst A2-DX</span>
+        <span class="tag" style="color:#C0392B; border-color:rgba(192,57,43,0.4);">ASO Lace-Up</span>
+      </div>
+    </div>
+
+    <!-- Knee Sleeves -->
+    <div class="category-card" style="--accent-color: #E85D04; padding: 2rem;">
+      <span style="font-size: 40px; display: block; margin-bottom: 1rem;">🦿</span>
+      <h3 class="card-title" style="font-size: 22px;">Knee Sleeves</h3>
+      <p class="card-desc">Compression knee sleeves boost blood flow, reduce swelling, and provide patellar tracking support. Essential for players logging heavy minutes or dealing with jumper's knee. Neoprene retains heat; moisture-wicking fabrics are better for long sessions.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: var(--orange); border-color:rgba(232,93,4,0.4);">Bauerfeind</span>
+        <span class="tag" style="color: var(--orange); border-color:rgba(232,93,4,0.4);">Nike Pro</span>
+        <span class="tag" style="color: var(--orange); border-color:rgba(232,93,4,0.4);">Mueller</span>
+      </div>
+    </div>
+
+    <!-- Compression Gear -->
+    <div class="category-card" style="--accent-color: #1A6EBF; padding: 2rem;">
+      <span style="font-size: 40px; display: block; margin-bottom: 1rem;">👕</span>
+      <h3 class="card-title" style="font-size: 22px;">Compression Wear</h3>
+      <p class="card-desc">Compression tights, shorts, and sleeves reduce muscle vibration, accelerate recovery, and help prevent strains. Worn during play or post-game recovery. Graduated compression in calf sleeves also helps with circulation during long stints on the bench.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #4A9EE8; border-color:rgba(26,110,191,0.4);">Under Armour</span>
+        <span class="tag" style="color: #4A9EE8; border-color:rgba(26,110,191,0.4);">2XU</span>
+        <span class="tag" style="color: #4A9EE8; border-color:rgba(26,110,191,0.4);">Nike Pro</span>
+      </div>
+    </div>
+
+    <!-- Shooting Sleeve -->
+    <div class="category-card" style="--accent-color: #6B3FA0; padding: 2rem;">
+      <span style="font-size: 40px; display: block; margin-bottom: 1rem;">💪</span>
+      <h3 class="card-title" style="font-size: 22px;">Shooting Sleeve</h3>
+      <p class="card-desc">Beyond the iconic look, arm sleeves keep the shooting elbow warm and loose during warm-ups and between stints. Compression along the forearm steadies the arm mechanics. Originally popularized by Allen Iverson for elbow bursitis — now standard gear for shooters at all levels.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #9B6DE0; border-color:rgba(107,63,160,0.4);">McDavid</span>
+        <span class="tag" style="color: #9B6DE0; border-color:rgba(107,63,160,0.4);">Adidas</span>
+        <span class="tag" style="color: #9B6DE0; border-color:rgba(107,63,160,0.4);">Jordan Brand</span>
+      </div>
+    </div>
+
+    <!-- Ball Grip -->
+    <div class="category-card" style="--accent-color: #2D9144; padding: 2rem;">
+      <span style="font-size: 40px; display: block; margin-bottom: 1rem;">🏀</span>
+      <h3 class="card-title" style="font-size: 22px;">Grip & Ball Control</h3>
+      <p class="card-desc">Grip enhancers like Firm Grip spray or grip gloves help in outdoor play or sweaty conditions. Weighted training balls (1–3 lbs extra) build wrist and forearm strength. Ball hogs or over-inflated practice balls build better touch and soft hands over time.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #4DC46A; border-color:rgba(45,145,68,0.4);">Firm Grip</span>
+        <span class="tag" style="color: #4DC46A; border-color:rgba(45,145,68,0.4);">Dr. Dish</span>
+        <span class="tag" style="color: #4DC46A; border-color:rgba(45,145,68,0.4);">Spalding Heavy</span>
+      </div>
+    </div>
+
+    <!-- Performance Tech -->
+    <div class="category-card" style="--accent-color: #D4A017; padding: 2rem;">
+      <span style="font-size: 40px; display: block; margin-bottom: 1rem;">📡</span>
+      <h3 class="card-title" style="font-size: 22px;">Performance Tech</h3>
+      <p class="card-desc">Wearable tech like the Catapult or WHOOP strap tracks load, recovery, and readiness. Shot-tracking devices like HomeCourt use your phone camera to count makes, misses, and release angle. Smart insoles monitor landing force to flag injury risk before it happens.</p>
+      <div class="card-tags">
+        <span class="tag" style="color: #D4A017; border-color:rgba(212,160,23,0.4);">WHOOP 4.0</span>
+        <span class="tag" style="color: #D4A017; border-color:rgba(212,160,23,0.4);">HomeCourt</span>
+        <span class="tag" style="color: #D4A017; border-color:rgba(212,160,23,0.4);">Catapult</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PRO TIPS ROW -->
+  <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2.5rem;">
+    <p class="section-label" style="margin-bottom: 1.25rem;">Pro Tips — Gear Up Right</p>
+    <div class="tips-list">
+      <div class="tip-item" style="border-color: #C0392B;">
+        <span class="tip-num" style="color: #E05C4B;">01</span>
+        <div class="tip-text"><strong>Wear Your Brace Every Game</strong>Don't wait until after an injury to start protecting your ankles. Prevention is far cheaper than rehab. Break in your brace in practice so it feels natural on game day.</div>
+      </div>
+      <div class="tip-item" style="border-color: #C0392B;">
+        <span class="tip-num" style="color: #E05C4B;">02</span>
+        <div class="tip-text"><strong>Layer Compression Under Your Uniform</strong>Compression tights under shorts are standard in the NBA and college ball. They keep muscles warm during timeouts and reduce next-day soreness significantly.</div>
+      </div>
+      <div class="tip-item" style="border-color: #C0392B;">
+        <span class="tip-num" style="color: #E05C4B;">03</span>
+        <div class="tip-text"><strong>Use Tech to Track Your Shot Volume</strong>Apps like HomeCourt or ShotTracker count your makes and misses automatically. Knowing you got 300 quality shots in a session is more motivating than guessing. Data builds habits.</div>
+      </div>
+      <div class="tip-item" style="border-color: #C0392B;">
+        <span class="tip-num" style="color: #E05C4B;">04</span>
+        <div class="tip-text"><strong>Recovery is Part of Performance</strong>Ice baths, foam rolling, and compression boots after heavy sessions aren't optional for serious players. Your best gear is useless if your body isn't recovered enough to perform.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:0.75rem;">
+    <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="ballclip3"><circle cx="50" cy="50" r="44"/></clipPath></defs>
+      <circle cx="50" cy="50" r="44" fill="#1A1A1A" stroke="#E85D04" stroke-width="3"/>
+      <g clip-path="url(#ballclip3)">
+        <polygon points="50,12 74,58 26,58" fill="#E85D04"/>
+        <polygon points="32,40 50,58 14,58" fill="#C04A00"/>
+        <path d="M6 36 Q50 36 94 36" fill="none" stroke="#E85D04" stroke-width="1.3" opacity="0.5"/>
+        <path d="M8 48 Q50 48 92 48" fill="none" stroke="#E85D04" stroke-width="1.3" opacity="0.5"/>
+      </g>
+    </svg>
+    <span style="font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:3px; color:#E85D04;">HOOPS SUMMIT</span>
+  </div>
+  <p>Built for <span>ballers</span> &nbsp;—&nbsp; 2025</p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.stat-fill, .trait-fill').forEach(bar => {
+          bar.style.animation = 'none';
+          bar.offsetHeight;
+          bar.style.animation = '';
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.detail-section, .shoes-grid').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
